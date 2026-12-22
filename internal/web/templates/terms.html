@@ -1,0 +1,86 @@
+{{define "content"}}
+<article class="legal-doc">
+  <header class="legal-header">
+    <span class="panel-tag">Legal</span>
+    <h1>Terms of Service</h1>
+    <p class="legal-meta">Last updated: {{.LastUpdated}}</p>
+  </header>
+
+  <section>
+    <h2>1. Acceptance of Terms</h2>
+    <p>
+      By accessing or using GoWA at <code>{{.BaseURL}}</code> ("the Service"), you agree to be bound by these Terms of Service and our <a href="/privacy">Privacy Policy</a>. If you do not agree, do not use the Service.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Description of the Service</h2>
+    <p>
+      GoWA is a multi-user web application that enables authenticated users to save and organize contacts, synchronize contacts with Google Contacts, and broadcast or schedule WhatsApp messages using each user's own connected WhatsApp number powered by the Baileys engine.
+    </p>
+  </section>
+
+  <section>
+    <h2>3. Accounts &amp; Security</h2>
+    <ul>
+      <li>You sign in using your Google account and are responsible for all activity occurring inside your workspace.</li>
+      <li>You must provide accurate authorization only for Google accounts and WhatsApp numbers that you own or are authorized to manage.</li>
+      <li>You must not attempt to access another user's contacts, tokens, broadcasts, scheduled messages, or WhatsApp session.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Acceptable Use &amp; Messaging Compliance</h2>
+    <p>When using GoWA for contact management, broadcasts, or scheduled messaging, you agree to:</p>
+    <ul>
+      <li>Obtain valid consent from recipients before sending them WhatsApp messages or broadcasts.</li>
+      <li>Comply with all applicable anti-spam, privacy, and telecommunications laws and regulations.</li>
+      <li>Never send unsolicited bulk spam, phishing, malware, fraudulent content, harassment, or unlawful messages.</li>
+      <li>Respect opt-out requests promptly and keep your contact lists accurate.</li>
+    </ul>
+    <p>
+      We reserve the right to suspend or terminate access for accounts that violate these rules or abuse the Service.
+    </p>
+  </section>
+
+  <section>
+    <h2>5. Third-Party Services &amp; Baileys Engine Notice</h2>
+    <p>
+      GoWA integrates with third-party services including Google OAuth / Google People API and WhatsApp (via the open-source Baileys WhatsApp Web engine). Because Baileys is an unofficial WhatsApp client library and is not affiliated with or endorsed by Meta or WhatsApp:
+    </p>
+    <ul>
+      <li>WhatsApp may impose rate limits, disconnect sessions, or restrict/ban phone numbers that violate WhatsApp's own terms or trigger spam protections.</li>
+      <li>You use your connected WhatsApp number at your own risk and remain solely responsible for compliance with WhatsApp's and Google's terms of service.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>6. Your Data &amp; Ownership</h2>
+    <p>
+      You retain ownership of all contacts, message templates, broadcasts, and schedules you store in GoWA. You grant us a limited license solely to store, process, sync, and transmit that data as needed to operate the Service for you.
+    </p>
+  </section>
+
+  <section>
+    <h2>7. Disclaimer &amp; Limitation of Liability</h2>
+    <p>
+      The Service is provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied, including uninterrupted availability, guaranteed message delivery, or freedom from errors. To the maximum extent permitted by law, GoWA and its operators shall not be liable for any indirect, incidental, special, or consequential damages, including lost messages, restricted WhatsApp accounts, or data loss arising from your use of the Service.
+    </p>
+  </section>
+
+  <section>
+    <h2>8. Termination &amp; Changes</h2>
+    <p>
+      You may stop using GoWA and revoke Google permissions at any time. We may modify, suspend, or discontinue parts of the Service or update these Terms from time to time. Continued use after updates are published on this page constitutes acceptance of the revised Terms.
+    </p>
+  </section>
+
+  <section>
+    <h2>9. Contact</h2>
+    <p>
+      Questions about these Terms may be directed to
+      {{if .ContactEmail}}<a href="mailto:{{.ContactEmail}}">{{.ContactEmail}}</a>{{else}}your GoWA workspace administrator{{end}}.
+    </p>
+  </section>
+</article>
+{{end}}

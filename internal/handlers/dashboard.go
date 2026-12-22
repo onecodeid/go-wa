@@ -30,15 +30,6 @@ type moduleInfo struct {
 	NextSteps   []string
 }
 
-// Root redirects authenticated users to /dashboard and guests to /login.
-func (h *Handler) Root(w http.ResponseWriter, r *http.Request) {
-	if _, err := h.sessions.Resolve(r); err == nil {
-		http.Redirect(w, r, "/dashboard", http.StatusSeeOther)
-		return
-	}
-	http.Redirect(w, r, "/login", http.StatusSeeOther)
-}
-
 // Dashboard renders the authenticated multi-user dashboard overview.
 func (h *Handler) Dashboard(w http.ResponseWriter, r *http.Request) {
 	user, ok := auth.UserFromContext(r.Context())

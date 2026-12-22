@@ -21,6 +21,7 @@ type Config struct {
 	AppEnv       string
 	AppAddr      string
 	AppBaseURL   string
+	ContactEmail string
 	CookieSecure bool
 
 	DBHost     string
@@ -99,6 +100,7 @@ func Load(envFile string) (Config, error) {
 		AppEnv:             getEnv("APP_ENV", "development"),
 		AppAddr:            getEnv("APP_ADDR", ":8080"),
 		AppBaseURL:         baseURL,
+		ContactEmail:       strings.TrimSpace(os.Getenv("APP_CONTACT_EMAIL")),
 		CookieSecure:       getEnvBool("COOKIE_SECURE", strings.HasPrefix(baseURL, "https://")),
 		DBHost:             getEnv("DB_HOST", "127.0.0.1"),
 		DBPort:             getEnv("DB_PORT", "3306"),

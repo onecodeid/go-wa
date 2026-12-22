@@ -1,0 +1,92 @@
+{{define "content"}}
+<article class="legal-doc">
+  <header class="legal-header">
+    <span class="panel-tag">Legal</span>
+    <h1>Privacy Policy</h1>
+    <p class="legal-meta">Last updated: {{.LastUpdated}}</p>
+  </header>
+
+  <section>
+    <h2>1. Overview</h2>
+    <p>
+      GoWA ("we", "our", or "the Service") is a multi-user application that helps users save contacts, sync contacts with Google Contacts, and broadcast or schedule WhatsApp messages using each user's own connected WhatsApp number. This Privacy Policy explains how we collect, use, store, and protect your information when you use GoWA at <code>{{.BaseURL}}</code>.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Information We Collect</h2>
+    <ul>
+      <li><strong>Google Account Information:</strong> When you sign in with Google, we receive your Google subject ID, name, email address, and profile picture URL.</li>
+      <li><strong>Google OAuth Tokens:</strong> When you grant access, we store Google access and refresh tokens encrypted at rest (AES-256-GCM) so you can stay connected and sync contacts without repeated manual re-authentication.</li>
+      <li><strong>Contacts Data:</strong> If you authorize the Google Contacts scope (<code>https://www.googleapis.com/auth/contacts</code>), GoWA accesses your Google Contacts solely to import, save, organize, and synchronize contacts in your private workspace.</li>
+      <li><strong>Messaging &amp; WhatsApp Session Data:</strong> We store your contact groups, broadcast drafts, scheduled messages, delivery statuses, and session metadata needed to pair and operate your dedicated WhatsApp number via the Baileys engine.</li>
+      <li><strong>Technical Session Data:</strong> We store a SHA-256 hash of your session cookie, expiration time, and browser user-agent string to keep you signed in securely.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>3. How We Use Your Information</h2>
+    <ul>
+      <li>Authenticate your account and isolate your workspace data from other users.</li>
+      <li>Save, organize, and synchronize your contacts with Google Contacts when requested by you.</li>
+      <li>Deliver WhatsApp broadcasts and scheduled messages that you explicitly create from your own connected number.</li>
+      <li>Maintain reliability, troubleshoot connection or delivery errors, and protect against unauthorized access.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Google API Services User Data Policy (Limited Use)</h2>
+    <p>
+      GoWA's use and transfer to any other app of information received from Google APIs will adhere to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+      including the Limited Use requirements.
+    </p>
+    <ul>
+      <li>We do <strong>not</strong> sell your Google user data or contacts.</li>
+      <li>We do <strong>not</strong> use Google user data for advertising, profiling, or unrelated AI model training.</li>
+      <li>We only access and process Google Contacts data to provide the contact-saving and synchronization features directly initiated by you.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Multi-User Isolation &amp; Security</h2>
+    <p>
+      Each user's contacts, groups, broadcasts, scheduled messages, and WhatsApp session records are strictly scoped to their own account ID in our MariaDB database. Google OAuth tokens are encrypted at rest with AES-256-GCM, and session cookies are HTTP-only, <code>SameSite=Lax</code>, and stored only as SHA-256 hashes. While we apply reasonable safeguards, no online system can guarantee absolute security.
+    </p>
+  </section>
+
+  <section>
+    <h2>6. Data Sharing</h2>
+    <p>
+      We do not share your personal information or contacts with third parties except as strictly necessary to operate the features you request (for example, communicating with Google APIs for login and contact sync, and sending messages you initiate through WhatsApp) or when required by applicable law.
+    </p>
+  </section>
+
+  <section>
+    <h2>7. Data Retention &amp; Deletion</h2>
+    <p>
+      We retain your workspace data while your account remains active. You may:
+    </p>
+    <ul>
+      <li>Sign out at any time from your dashboard, which immediately deletes your active session.</li>
+      <li>Revoke GoWA's access to your Google account at any time via <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a>.</li>
+      <li>Request deletion of your stored profile, encrypted tokens, contacts, messages, and WhatsApp session data by contacting {{if .ContactEmail}}<a href="mailto:{{.ContactEmail}}">{{.ContactEmail}}</a>{{else}}the workspace administrator{{end}}.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>8. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy as GoWA evolves. Any changes will be posted on this page with an updated "Last updated" date.
+    </p>
+  </section>
+
+  <section>
+    <h2>9. Contact</h2>
+    <p>
+      If you have questions about this Privacy Policy or your data, please contact
+      {{if .ContactEmail}}<a href="mailto:{{.ContactEmail}}">{{.ContactEmail}}</a>{{else}}your GoWA workspace administrator{{end}}.
+    </p>
+  </section>
+</article>
+{{end}}

@@ -66,8 +66,16 @@ func main() {
 	staticFS := http.FileServer(http.FS(web.Assets))
 	mux.Handle("GET /static/", staticFS)
 
-	// Public & OAuth routes
-	mux.HandleFunc("GET /{$}", h.Root)
+	// Public pages & OAuth routes
+	mux.HandleFunc("GET /{$}", h.HomePage)
+	mux.HandleFunc("GET /privacy", h.PrivacyPage)
+	mux.HandleFunc("GET /privacy-policy", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/privacy", http.StatusMovedPermanently)
+	})
+	mux.HandleFunc("GET /terms", h.TermsPage)
+	mux.HandleFunc("GET /terms-of-service", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/terms", http.StatusMovedPermanently)
+	})
 	mux.HandleFunc("GET /login", h.LoginPage)
 	mux.HandleFunc("GET /auth/google/login", h.GoogleLogin)
 	mux.HandleFunc("GET /auth/google/callback", h.GoogleCallback)

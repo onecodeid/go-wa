@@ -1,0 +1,93 @@
+{{define "content"}}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="hero-badge">Multi-user WhatsApp Hub</span>
+    <h1 class="hero-title">Manage contacts, sync with Google, and schedule WhatsApp messages.</h1>
+    <p class="hero-subtitle">
+      GoWA gives every user an isolated workspace to save contacts, keep them synced with Google Contacts, and send broadcasts or scheduled messages from their own connected WhatsApp number powered by the Baileys engine.
+    </p>
+    <div class="hero-actions">
+      {{if .User}}
+        <a href="/dashboard" class="btn btn-primary">Open Dashboard →</a>
+      {{else}}
+        <a href="/login" class="btn btn-primary">Log in with Google</a>
+      {{end}}
+      <a href="#features" class="btn btn-secondary">Explore features</a>
+    </div>
+    <p class="hero-note">
+      Each user connects a separate WhatsApp number and manages their own private contact book.
+    </p>
+  </div>
+
+  <div class="hero-panel" aria-label="Architecture overview">
+    <div class="hero-panel-header">
+      <span class="panel-tag">How each workspace works</span>
+      <span class="status-dot ok" title="Active design"></span>
+    </div>
+    <div class="stack-flow">
+      <div class="stack-step">
+        <span class="stack-num">1</span>
+        <div>
+          <strong>Google Login &amp; Contacts Sync</strong>
+          <p>Authenticate with Google OAuth 2.0 and keep your contact list synced with Google Contacts using encrypted tokens.</p>
+        </div>
+      </div>
+      <div class="stack-step">
+        <span class="stack-num">2</span>
+        <div>
+          <strong>Your Own WhatsApp Number</strong>
+          <p>Each account pairs its own dedicated Baileys engine session so messages always send from your own number.</p>
+        </div>
+      </div>
+      <div class="stack-step">
+        <span class="stack-num">3</span>
+        <div>
+          <strong>Broadcasts &amp; Scheduler</strong>
+          <p>Organize contacts into groups, compose broadcasts, and schedule messages for exact future delivery times.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="public-section">
+  <div class="section-intro">
+    <h2>Everything you need in one simple workspace</h2>
+    <p>Designed for teams and individuals who need organized contacts and reliable multi-user WhatsApp workflows.</p>
+  </div>
+
+  <div class="features-grid">
+    <article class="feature-card">
+      <h3>Contact Management</h3>
+      <p>Save, normalize, and group phone numbers inside your private workspace with duplicate protection scoped strictly to your account.</p>
+    </article>
+    <article class="feature-card">
+      <h3>Google Contacts Sync</h3>
+      <p>Connect once with Google OAuth to import and sync contacts directly between GoWA and your Google Contacts address book.</p>
+    </article>
+    <article class="feature-card">
+      <h3>Per-User WhatsApp Engine</h3>
+      <p>Powered by Baileys with isolated session storage per user, so multiple users can connect and send from their own WhatsApp numbers.</p>
+    </article>
+    <article class="feature-card">
+      <h3>Broadcasts &amp; Scheduling</h3>
+      <p>Send targeted broadcasts to contact groups and schedule upcoming WhatsApp messages with delivery tracking and retry status.</p>
+    </article>
+  </div>
+</section>
+
+<section class="public-cta">
+  <div>
+    <h2>Ready to open your workspace?</h2>
+    <p>Sign in with your Google account to access your dashboard and prepare your WhatsApp connection.</p>
+  </div>
+  <div class="hero-actions">
+    {{if .User}}
+      <a href="/dashboard" class="btn btn-primary">Go to Dashboard</a>
+    {{else}}
+      <a href="/login" class="btn btn-primary">Log in</a>
+    {{end}}
+    <a href="/privacy" class="btn btn-secondary">Privacy Policy</a>
+  </div>
+</section>
+{{end}}

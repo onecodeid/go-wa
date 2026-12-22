@@ -86,13 +86,25 @@ func New(
 		"join": strings.Join,
 	}
 
-	pages := make(map[string]*template.Template, 3)
+	pages := make(map[string]*template.Template, 6)
 
 	loginTpl, err := template.New("login.html").Funcs(funcs).ParseFS(web.Assets, "templates/login.html")
 	if err != nil {
 		return nil, fmt.Errorf("parse login template: %w", err)
 	}
 	pages["login"] = loginTpl
+
+	for _, name := range []string{"home", "privacy", "terms"} {
+		tpl, err := template.New("public_layout.html").Funcs(funcs).ParseFS(
+			web.Assets,
+			"templates/public_layout.html",
+			"templates/"+name+".html",
+		)
+		if err != nil {
+			return nil, fmt.Errorf("parse %s template: %w", name, err)
+		}
+		pages[name] = tpl
+	}
 
 	for _, name := range []string{"dashboard", "module"} {
 		tpl, err := template.New("layout.html").Funcs(funcs).ParseFS(
@@ -125,8 +137,11 @@ func (h *Handler) render(w http.ResponseWriter, page string, data any) {
 	}
 	var buf bytes.Buffer
 	entry := "layout.html"
-	if page == "login" {
+	switch page {
+	case "login":
 		entry = "login.html"
+	case "home", "privacy", "terms":
+		entry = "public_layout.html"
 	}
 	if err := tpl.ExecuteTemplate(&buf, entry, data); err != nil {
 		slog.Error("render template failed", "page", page, "err", err)
