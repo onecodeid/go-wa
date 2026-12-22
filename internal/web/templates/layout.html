@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} · GoWA</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="app-body">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="/dashboard" class="brand">
+          <div class="brand-mark" aria-hidden="true">GW</div>
+          <div>
+            <div class="brand-name">GoWA</div>
+            <div class="brand-sub">WhatsApp Hub</div>
+          </div>
+        </a>
+
+        <nav class="nav" aria-label="Primary navigation">
+          <a href="/dashboard" class="nav-link {{if eq .ActiveNav "dashboard"}}active{{end}}">
+            <span>Dashboard</span>
+          </a>
+          <div class="nav-section">Workspace</div>
+          <a href="/contacts" class="nav-link {{if eq .ActiveNav "contacts"}}active{{end}}">
+            <span>Contacts</span>
+            <span class="nav-pill">{{.Summary.ContactsCount}}</span>
+          </a>
+          <a href="/google-sync" class="nav-link {{if eq .ActiveNav "google-sync"}}active{{end}}">
+            <span>Google Sync</span>
+            {{if .User.HasContactsScope}}
+              <span class="status-dot ok" title="Contacts scope granted"></span>
+            {{else}}
+              <span class="status-dot warn" title="Contacts scope missing"></span>
+            {{end}}
+          </a>
+          <a href="/whatsapp" class="nav-link {{if eq .ActiveNav "whatsapp"}}active{{end}}">
+            <span>WhatsApp</span>
+            <span class="status-dot {{waStatusTone .Summary.WhatsApp.Status}}" title="{{waStatusLabel .Summary.WhatsApp.Status}}"></span>
+          </a>
+          <div class="nav-section">Messaging</div>
+          <a href="/broadcasts" class="nav-link {{if eq .ActiveNav "broadcasts"}}active{{end}}">
+            <span>Broadcasts</span>
+            <span class="nav-pill">{{.Summary.BroadcastsTotalCount}}</span>
+          </a>
+          <a href="/schedules" class="nav-link {{if eq .ActiveNav "schedules"}}active{{end}}">
+            <span>Schedules</span>
+            <span class="nav-pill">{{.Summary.ScheduledPendingCount}}</span>
+          </a>
+          <div class="nav-section">System</div>
+          <a href="/settings" class="nav-link {{if eq .ActiveNav "settings"}}active{{end}}">
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          {{if .User.AvatarURL}}
+            <img class="avatar" src="{{.User.AvatarURL}}" alt="{{.User.Name}}" referrerpolicy="no-referrer">
+          {{else}}
+            <div class="avatar avatar-fallback">{{.User.Initials}}</div>
+          {{end}}
+          <div class="user-meta">
+            <div class="user-name">{{if .User.Name}}{{.User.Name}}{{else}}{{.User.Email}}{{end}}</div>
+            <div class="user-email">{{.User.Email}}</div>
+          </div>
+        </div>
+        <form method="post" action="/logout">
+          <button type="submit" class="btn btn-ghost btn-full">Sign out</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      {{template "content" .}}
+    </main>
+  </div>
+</body>
+</html>

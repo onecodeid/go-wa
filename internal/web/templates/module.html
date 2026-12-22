@@ -1,0 +1,70 @@
+{{define "content"}}
+<header class="page-header">
+  <div>
+    <div class="title-row">
+      <h1 class="page-title">{{.Module.Name}}</h1>
+      <span class="panel-tag">{{.Module.Badge}}</span>
+    </div>
+    <p class="page-subtitle">{{.Module.Headline}}</p>
+  </div>
+  <a href="/dashboard" class="btn btn-secondary">← Back to Dashboard</a>
+</header>
+
+<section class="panel panel-wide">
+  <p class="module-desc">{{.Module.Description}}</p>
+
+  <div class="module-grid">
+    <div>
+      <h2 class="section-heading">Already wired in this starter</h2>
+      <ul class="bullet-list">
+        {{range .Module.ReadyItems}}
+        <li>{{.}}</li>
+        {{end}}
+      </ul>
+    </div>
+    <div>
+      <h2 class="section-heading">Next implementation steps</h2>
+      <ul class="bullet-list bullet-list-next">
+        {{range .Module.NextSteps}}
+        <li>{{.}}</li>
+        {{end}}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{{if eq .ActiveNav "settings"}}
+<section class="panel panel-wide">
+  <div class="panel-header">
+    <h2>Runtime Diagnostics</h2>
+    <span class="panel-tag">Read-only</span>
+  </div>
+  <dl class="diag-grid">
+    <div>
+      <dt>User ID / Session ID</dt>
+      <dd><code>#{{.User.ID}}</code> / <code>{{.Summary.WhatsApp.EngineSessionID}}</code></dd>
+    </div>
+    <div>
+      <dt>MariaDB Database</dt>
+      <dd><code>{{.Database}}</code></dd>
+    </div>
+    <div>
+      <dt>Google OAuth Callback</dt>
+      <dd><code>{{.RedirectURL}}</code></dd>
+    </div>
+    <div>
+      <dt>Google Refresh Token</dt>
+      <dd>{{if .User.HasRefreshToken}}Stored (encrypted AES-256-GCM){{else}}Not present — re-login with consent{{end}}</dd>
+    </div>
+    <div>
+      <dt>Baileys Engine URL</dt>
+      <dd><code>{{.Engine.BaseURL}}</code> — {{if .Engine.Reachable}}Online{{else}}Offline{{end}}</dd>
+    </div>
+    <div>
+      <dt>Granted Google Scopes</dt>
+      <dd><code>{{if .User.GoogleScopes}}{{.User.GoogleScopes}}{{else}}{{join .Scopes " "}}{{end}}</code></dd>
+    </div>
+  </dl>
+</section>
+{{end}}
+{{end}}

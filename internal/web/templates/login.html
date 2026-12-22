@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · GoWA</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="auth-body">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="brand auth-brand">
+        <div class="brand-mark" aria-hidden="true">GW</div>
+        <div>
+          <div class="brand-name">GoWA</div>
+          <div class="brand-sub">Multi-user WhatsApp Hub</div>
+        </div>
+      </div>
+
+      <h1 class="auth-title">Sign in to your workspace</h1>
+      <p class="auth-copy">
+        Manage contacts, sync with Google Contacts, and broadcast or schedule WhatsApp messages from your own connected number.
+      </p>
+
+      {{if .ErrorMessage}}
+      <div class="alert alert-error" role="alert">
+        {{.ErrorMessage}}
+      </div>
+      {{end}}
+
+      {{if not .OAuthConfigured}}
+      <div class="alert alert-warn" role="status">
+        <strong>Google OAuth not configured yet</strong>
+        <p class="alert-detail">
+          Copy <code>.env.example</code> to <code>.env</code>, set <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code>, and register this callback URL in Google Cloud Console:
+        </p>
+        <code class="code-block">{{.RedirectURL}}</code>
+      </div>
+      {{end}}
+
+      <a class="btn btn-google {{if not .OAuthConfigured}}btn-disabled{{end}}" href="/auth/google/login" {{if not .OAuthConfigured}}aria-disabled="true"{{end}}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>Continue with Google</span>
+      </a>
+
+      <div class="auth-meta">
+        <div class="meta-row">
+          <span>Architecture</span>
+          <strong>Go + MariaDB + Baileys Engine</strong>
+        </div>
+        <div class="meta-row">
+          <span>Data isolation</span>
+          <strong>Per-user contacts &amp; WhatsApp number</strong>
+        </div>
+      </div>
+    </section>
+
+    <aside class="auth-aside">
+      <h2>Built for multi-user WhatsApp workflows</h2>
+      <ul class="feature-list">
+        <li>
+          <span class="feature-dot"></span>
+          <div>
+            <strong>Google Login &amp; Contacts Sync</strong>
+            <p>Each user signs in with Google and keeps an encrypted offline token ready for incremental People API sync.</p>
+          </div>
+        </li>
+        <li>
+          <span class="feature-dot"></span>
+          <div>
+            <strong>Dedicated Number per User</strong>
+            <p>Every account maps to its own isolated Baileys engine session so messages always go out from the owner's WhatsApp number.</p>
+          </div>
+        </li>
+        <li>
+          <span class="feature-dot"></span>
+          <div>
+            <strong>Broadcasts &amp; Scheduling</strong>
+            <p>Multi-user campaign and scheduled message tables are ready for throttled delivery and retry tracking.</p>
+          </div>
+        </li>
+      </ul>
+    </aside>
+  </main>
+</body>
+</html>

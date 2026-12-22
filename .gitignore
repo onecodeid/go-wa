@@ -1,0 +1,9 @@
+.env
+data/
+*.db
+*.db-shm
+*.db-wal
+bin/
+*.exe
+node_modules/
+baileys-engine/auth_info/

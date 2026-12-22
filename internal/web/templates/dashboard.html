@@ -1,0 +1,160 @@
+{{define "content"}}
+<header class="page-header">
+  <div>
+    <h1 class="page-title">Welcome back{{if .User.Name}}, {{.User.Name}}{{end}}</h1>
+    <p class="page-subtitle">Your isolated multi-user workspace for contacts, Google sync, and WhatsApp messaging.</p>
+  </div>
+  <div class="pill-group">
+    <span class="pill pill-ok">
+      <span class="status-dot ok"></span>
+      Google Auth connected
+    </span>
+    {{if .Engine.Reachable}}
+    <span class="pill pill-ok">
+      <span class="status-dot ok"></span>
+      Baileys engine online
+    </span>
+    {{else}}
+    <span class="pill pill-muted">
+      <span class="status-dot muted"></span>
+      Baileys engine offline
+    </span>
+    {{end}}
+  </div>
+</header>
+
+<section class="stats-grid" aria-label="Workspace metrics">
+  <article class="stat-card">
+    <div class="stat-label">Saved Contacts</div>
+    <div class="stat-value">{{.Summary.ContactsCount}}</div>
+    <div class="stat-foot">{{.Summary.GoogleContactsCount}} synced from Google · {{.Summary.GroupsCount}} groups</div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-label">WhatsApp Number</div>
+    <div class="stat-value stat-value-sm">
+      <span class="status-dot {{waStatusTone .Summary.WhatsApp.Status}}"></span>
+      {{waStatusLabel .Summary.WhatsApp.Status}}
+    </div>
+    <div class="stat-foot">
+      {{if .Summary.WhatsApp.PhoneNumber}}
+        {{.Summary.WhatsApp.PhoneNumber}}
+      {{else}}
+        Session ID: <code>{{.Summary.WhatsApp.EngineSessionID}}</code>
+      {{end}}
+    </div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-label">Scheduled Messages</div>
+    <div class="stat-value">{{.Summary.ScheduledPendingCount}}</div>
+    <div class="stat-foot">Pending delivery queue for your number</div>
+  </article>
+
+  <article class="stat-card">
+    <div class="stat-label">Broadcast Messages Sent</div>
+    <div class="stat-value">{{.Summary.BroadcastsSentTotal}}</div>
+    <div class="stat-foot">Across {{.Summary.BroadcastsTotalCount}} campaign(s)</div>
+  </article>
+</section>
+
+<section class="content-grid">
+  <article class="panel">
+    <div class="panel-header">
+      <h2>Workspace Setup Checklist</h2>
+      <span class="panel-tag">Foundation Ready</span>
+    </div>
+    <ul class="checklist">
+      <li class="checklist-item done">
+        <span class="check-badge">✓</span>
+        <div>
+          <strong>Google account connected</strong>
+          <p>Signed in as {{.User.Email}} with SHA-256 hashed DB-backed session cookie.</p>
+        </div>
+      </li>
+      <li class="checklist-item {{if .User.HasContactsScope}}done{{end}}">
+        <span class="check-badge">{{if .User.HasContactsScope}}✓{{else}}!{{end}}</span>
+        <div>
+          <strong>Google Contacts permission</strong>
+          {{if .User.HasContactsScope}}
+            <p>Contacts scope granted. Last sync: {{formatTime .User.ContactsLastSyncedAt}}.</p>
+          {{else}}
+            <p>Scope not yet granted. Include <code>contacts</code> in <code>GOOGLE_SCOPES</code> and re-login to enable sync.</p>
+          {{end}}
+        </div>
+      </li>
+      <li class="checklist-item {{if eq .Summary.WhatsApp.Status "connected"}}done{{end}}">
+        <span class="check-badge">{{if eq .Summary.WhatsApp.Status "connected"}}✓{{else}}2{{end}}</span>
+        <div>
+          <strong>Link your WhatsApp number (Baileys engine)</strong>
+          <p>
+            {{if .Engine.Reachable}}
+              Baileys engine is online at <code>{{.Engine.BaseURL}}</code>. Ready to wire QR pairing for session <code>{{.Summary.WhatsApp.EngineSessionID}}</code>.
+            {{else}}
+              Waiting for Baileys Node.js engine at <code>{{.Engine.BaseURL}}</code>. Start the sidecar service to pair your number.
+            {{end}}
+          </p>
+        </div>
+      </li>
+      <li class="checklist-item">
+        <span class="check-badge">3</span>
+        <div>
+          <strong>Create first broadcast or schedule</strong>
+          <p>Database tables for contacts, groups, broadcasts, and scheduled messages are already migrated.</p>
+        </div>
+      </li>
+    </ul>
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <h2>Upcoming Scheduled &amp; Recent Broadcasts</h2>
+      <a href="/broadcasts" class="panel-link">View modules →</a>
+    </div>
+
+    {{if and (eq (len .Summary.UpcomingScheduled) 0) (eq (len .Summary.RecentBroadcasts) 0)}}
+      <div class="empty-state">
+        <div class="empty-title">No campaigns or scheduled messages yet</div>
+        <p>Once contacts sync and the Baileys WhatsApp engine are connected, your upcoming messages and broadcast delivery progress will appear here.</p>
+        <div class="empty-actions">
+          <a href="/contacts" class="btn btn-secondary">Contacts Roadmap</a>
+          <a href="/whatsapp" class="btn btn-secondary">WhatsApp Setup</a>
+        </div>
+      </div>
+    {{else}}
+      {{if .Summary.UpcomingScheduled}}
+      <div class="mini-section">
+        <h3>Upcoming Scheduled</h3>
+        <ul class="mini-list">
+          {{range .Summary.UpcomingScheduled}}
+          <li>
+            <div>
+              <strong>{{.PhoneE164}}</strong>
+              <span class="mini-sub">{{truncate .MessageBody 60}}</span>
+            </div>
+            <span class="mini-time">{{formatTimeVal .SendAt}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+      {{end}}
+      {{if .Summary.RecentBroadcasts}}
+      <div class="mini-section">
+        <h3>Recent Broadcasts</h3>
+        <ul class="mini-list">
+          {{range .Summary.RecentBroadcasts}}
+          <li>
+            <div>
+              <strong>{{.Title}}</strong>
+              <span class="mini-sub">{{.SentCount}}/{{.TotalRecipients}} sent · {{.Status}}</span>
+            </div>
+            <span class="mini-time">{{formatTimeVal .CreatedAt}}</span>
+          </li>
+          {{end}}
+        </ul>
+      </div>
+      {{end}}
+    {{end}}
+  </article>
+</section>
+{{end}}
